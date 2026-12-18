@@ -22,7 +22,9 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip -o Pa4X-Style-Studio-v0.3-source.zip -d .
+          ZIP_FILE=$(find . -maxdepth 1 -type f -iname '*.zip' -print -quit)
+test -n "$ZIP_FILE"
+unzip -o "$ZIP_FILE" -d .
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
